@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primario">#1565C0</color>
+    <color name="primario_claro">#E3F2FD</color>
+    <color name="exito">#2E7D32</color>
+    <color name="error">#C62828</color>
+    <color name="aviso">#F9A825</color>
+    <color name="blanco">#FFFFFF</color>
+</resources>
