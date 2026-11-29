@@ -1,0 +1,2 @@
+Coloque aquí el archivo google-services.json descargado de la consola de Firebase.
+Sin él, Gradle mostrará: File google-services.json is missing.
