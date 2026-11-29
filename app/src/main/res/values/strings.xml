@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Empleados</string>
+
+    <string name="titulo_lista">Empleados</string>
+    <string name="titulo_nuevo">Nuevo empleado</string>
+    <string name="titulo_editar">Editar empleado</string>
+
+    <string name="buscar_nombre">Buscar por nombre</string>
+    <string name="buscar_departamento">Buscar por departamento</string>
+    <string name="filtro_nombre">Nombre</string>
+    <string name="filtro_departamento">Departamento</string>
+    <string name="contador_total">%1$d empleado(s)</string>
+    <string name="contador_filtro">Mostrando %1$d de %2$d</string>
+    <string name="lista_vacia">Aún no hay empleados.\nToque + para registrar el primero.</string>
+    <string name="sin_resultados">Ningún empleado coincide con la búsqueda.</string>
+    <string name="sin_conexion_banner">Sin conexión: los datos pueden no estar actualizados</string>
+    <string name="agregar">Agregar empleado</string>
+
+    <string name="nombre">Nombre *</string>
+    <string name="apellido">Apellido *</string>
+    <string name="puesto">Puesto *</string>
+    <string name="departamento">Departamento *</string>
+    <string name="correo">Correo electrónico *</string>
+    <string name="telefono">Teléfono *</string>
+    <string name="salario">Salario (L) *</string>
+    <string name="fecha_ingreso">Fecha de ingreso *</string>
+    <string name="campos_obligatorios">* Campos obligatorios</string>
+
+    <string name="guardar">Guardar</string>
+    <string name="actualizar">Actualizar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="cancelar">Cancelar</string>
+
+    <string name="eliminar_titulo">Eliminar empleado</string>
+    <string name="eliminar_mensaje">¿Desea eliminar a %1$s? Esta acción no se puede deshacer.</string>
+
+    <string name="creado_ok">Empleado registrado correctamente</string>
+    <string name="actualizado_ok">Empleado actualizado correctamente</string>
+    <string name="eliminado_ok">Empleado eliminado</string>
+
+    <string name="error_requerido">Campo obligatorio</string>
+    <string name="error_correo">Correo no válido (ej. nombre@empresa.com)</string>
+    <string name="error_telefono">Teléfono no válido (mínimo 8 dígitos)</string>
+    <string name="error_salario">Ingrese un salario mayor que 0</string>
+    <string name="error_formulario">Revise los campos marcados en rojo</string>
+
+    <string-array name="departamentos">
+        <item>Administración</item>
+        <item>Finanzas</item>
+        <item>Recursos Humanos</item>
+        <item>Tecnología</item>
+        <item>Ventas</item>
+        <item>Marketing</item>
+        <item>Operaciones</item>
+        <item>Logística</item>
+    </string-array>
+</resources>
