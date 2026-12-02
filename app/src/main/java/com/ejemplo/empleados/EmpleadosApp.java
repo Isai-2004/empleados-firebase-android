@@ -1,9 +1,12 @@
 package com.ejemplo.empleados;
 
 import android.app.Application;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
+import android.os.Build;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
@@ -23,6 +26,7 @@ public class EmpleadosApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        crearCanalNotificaciones();
         cm = getSystemService(ConnectivityManager.class);
         estado.setValue(hayInternet());
         if (cm != null) {
@@ -44,6 +48,16 @@ public class EmpleadosApp extends Application {
                 }
             });
         }
+    }
+
+    /** Canal para las notificaciones de FCM (obligatorio desde Android 8). */
+    private void crearCanalNotificaciones() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
+        NotificationChannel canal = new NotificationChannel(MensajeriaService.CANAL_ID,
+                getString(R.string.canal_nombre), NotificationManager.IMPORTANCE_HIGH);
+        canal.setDescription(getString(R.string.canal_descripcion));
+        NotificationManager nm = getSystemService(NotificationManager.class);
+        if (nm != null) nm.createNotificationChannel(canal);
     }
 
     public static boolean estaConectado() {

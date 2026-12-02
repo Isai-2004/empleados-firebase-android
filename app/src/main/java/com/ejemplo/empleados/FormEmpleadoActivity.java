@@ -1,5 +1,6 @@
 package com.ejemplo.empleados;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Patterns;
@@ -14,7 +15,9 @@ import androidx.core.content.IntentCompat;
 import com.ejemplo.empleados.data.EmpleadoRepository;
 import com.ejemplo.empleados.databinding.ActivityFormEmpleadoBinding;
 import com.ejemplo.empleados.model.Empleado;
+import com.ejemplo.empleados.data.Sesion;
 import com.ejemplo.empleados.util.Mensajes;
+import com.ejemplo.empleados.util.Monitoreo;
 import com.ejemplo.empleados.util.Ui;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.datepicker.CalendarConstraints;
@@ -42,6 +45,13 @@ public class FormEmpleadoActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Solo con sesión iniciada
+        if (!Sesion.activa()) {
+            startActivity(new Intent(this, LoginActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+            finish();
+            return;
+        }
         EdgeToEdge.enable(this);
         b = ActivityFormEmpleadoBinding.inflate(getLayoutInflater());
         setContentView(b.getRoot());
@@ -64,6 +74,8 @@ public class FormEmpleadoActivity extends AppCompatActivity {
             setTitle(R.string.titulo_editar);
             b.btnGuardar.setText(R.string.actualizar);
             b.btnEliminar.setVisibility(View.VISIBLE);
+            // Se deja intentar el cambio: las reglas de la base lo rechazarán
+            b.avisoAjeno.setVisibility(original.esDe(Sesion.uid()) ? View.GONE : View.VISIBLE);
             cargar(original);
         } else {
             setTitle(R.string.titulo_nuevo);
@@ -116,7 +128,11 @@ public class FormEmpleadoActivity extends AppCompatActivity {
 
     private boolean validar() {
         boolean ok = true;
-        ok &= requerido(b.tilNombre, texto(b.edtNombre.getText()));
+        String nombre = texto(b.edtNombre.getText());
+        if (requerido(b.tilNombre, nombre) && nombre.length() > 60) {
+            b.tilNombre.setError(getString(R.string.error_nombre_largo));
+            ok = false;
+        } else if (nombre.isEmpty()) ok = false;
         ok &= requerido(b.tilApellido, texto(b.edtApellido.getText()));
         ok &= requerido(b.tilPuesto, texto(b.edtPuesto.getText()));
         ok &= requerido(b.tilDepartamento, texto(b.edtDepartamento.getText()));
@@ -174,7 +190,10 @@ public class FormEmpleadoActivity extends AppCompatActivity {
 
     private Empleado leerFormulario() {
         Empleado e = new Empleado();
-        if (original != null) e.setId(original.getId());
+        if (original != null) {
+            e.setId(original.getId());
+            e.setUid(original.getUid()); // el dueño NO cambia al editar
+        }
         e.setNombre(texto(b.edtNombre.getText()));
         e.setApellido(texto(b.edtApellido.getText()));
         e.setPuesto(texto(b.edtPuesto.getText()));
@@ -203,6 +222,7 @@ public class FormEmpleadoActivity extends AppCompatActivity {
                     Toast.LENGTH_SHORT).show();
             finish();
         }).addOnFailureListener(this, ex -> {
+            Monitoreo.error(editar ? "Actualizar empleado rechazado" : "Crear empleado rechazado", ex);
             setCargando(false);
             Mensajes.error(b.getRoot(), Mensajes.de(ex));
         });
@@ -231,6 +251,7 @@ public class FormEmpleadoActivity extends AppCompatActivity {
                     finish();
                 })
                 .addOnFailureListener(this, ex -> {
+                    Monitoreo.error("Eliminar empleado rechazado", ex);
                     setCargando(false);
                     Mensajes.error(b.getRoot(), Mensajes.de(ex));
                 });

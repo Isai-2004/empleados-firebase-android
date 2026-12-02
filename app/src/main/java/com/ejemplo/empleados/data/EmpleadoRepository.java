@@ -18,10 +18,15 @@ public class EmpleadoRepository {
         return ref;
     }
 
-    /** CREAR: push() genera una clave única y setValue() guarda el objeto. */
+    /**
+     * CREAR: push() genera una clave única y setValue() guarda el objeto.
+     * Se guarda el uid del usuario con sesión: las reglas solo permiten
+     * crear si ese uid coincide con auth.uid.
+     */
     public Task<Void> crear(Empleado empleado) {
         DatabaseReference nuevo = ref.push();
         empleado.setId(nuevo.getKey());
+        empleado.setUid(Sesion.uid());
         return nuevo.setValue(empleado);
     }
 

@@ -15,6 +15,7 @@ import java.util.Map;
 public class Empleado implements Serializable {
 
     private String id;
+    private String uid;          // uid del usuario que lo creó (dueño del registro)
     private String nombre;
     private String apellido;
     private String puesto;
@@ -30,6 +31,9 @@ public class Empleado implements Serializable {
 
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
+
+    public String getUid() { return uid; }
+    public void setUid(String uid) { this.uid = uid; }
 
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
@@ -55,6 +59,12 @@ public class Empleado implements Serializable {
     public String getFechaIngreso() { return fechaIngreso; }
     public void setFechaIngreso(String fechaIngreso) { this.fechaIngreso = fechaIngreso; }
 
+    /** true si el registro pertenece al usuario indicado. */
+    @Exclude
+    public boolean esDe(String otroUid) {
+        return uid != null && uid.equals(otroUid);
+    }
+
     /** No se guarda en Firebase (@Exclude), solo se usa en la interfaz. */
     @Exclude
     public String getNombreCompleto() {
@@ -66,6 +76,7 @@ public class Empleado implements Serializable {
     public Map<String, Object> toMap() {
         Map<String, Object> m = new HashMap<>();
         m.put("id", id);
+        m.put("uid", uid);
         m.put("nombre", nombre);
         m.put("apellido", apellido);
         m.put("puesto", puesto);

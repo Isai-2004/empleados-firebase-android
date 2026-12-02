@@ -5,11 +5,13 @@ import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ejemplo.empleados.databinding.ItemEmpleadoBinding;
 import com.ejemplo.empleados.model.Empleado;
 import com.ejemplo.empleados.util.Ui;
+import com.google.android.material.color.MaterialColors;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,8 +29,10 @@ public class EmpleadoAdapter extends RecyclerView.Adapter<EmpleadoAdapter.VH> {
     private final List<Empleado> visibles = new ArrayList<>();
     private String texto = "";
     private boolean porDepartamento = false;
+    private final String uidActual;
 
-    public EmpleadoAdapter(Listener listener) {
+    public EmpleadoAdapter(Listener listener, String uidActual) {
+        this.uidActual = uidActual;
         this.listener = listener;
     }
 
@@ -76,6 +80,12 @@ public class EmpleadoAdapter extends RecyclerView.Adapter<EmpleadoAdapter.VH> {
         Empleado e = visibles.get(position);
         h.b.txtIniciales.setText(iniciales(e));
         h.b.txtNombre.setText(e.getNombreCompleto().trim());
+        boolean propio = e.esDe(uidActual);
+        h.b.txtPropietario.setText(propio ? R.string.propio : R.string.ajeno);
+        h.b.txtPropietario.setTextColor(propio
+                ? ContextCompat.getColor(h.b.getRoot().getContext(), R.color.primario)
+                : MaterialColors.getColor(h.b.txtPropietario,
+                        com.google.android.material.R.attr.colorOnSurfaceVariant));
         h.b.txtPuesto.setText(e.getPuesto() + " · " + e.getDepartamento());
         h.b.txtCorreo.setText(e.getCorreo() + "  ·  " + e.getTelefono());
         h.b.txtSalario.setText(Ui.moneda(e.getSalario()));

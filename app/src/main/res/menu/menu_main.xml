@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Cierre de sesión -->
+    <item
+        android:id="@+id/accion_salir"
+        android:icon="@drawable/ic_salir"
+        android:title="@string/menu_salir"
+        app:iconTint="@color/blanco"
+        app:showAsAction="ifRoom" />
+
+    <!-- Herramientas de prueba (FCM y Crashlytics) -->
+    <item
+        android:id="@+id/accion_token"
+        android:title="@string/menu_token"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/accion_error_no_fatal"
+        android:title="@string/menu_error_no_fatal"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/accion_fallo"
+        android:title="@string/menu_fallo"
+        app:showAsAction="never" />
+</menu>

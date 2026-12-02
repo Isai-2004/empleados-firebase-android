@@ -15,6 +15,7 @@
             android:layout_height="?attr/actionBarSize"
             android:background="@color/primario"
             app:title="@string/titulo_lista"
+            app:subtitleTextColor="@color/blanco"
             app:titleTextColor="@color/blanco" />
 
         <TextView

@@ -45,6 +45,47 @@
     <string name="error_salario">Ingrese un salario mayor que 0</string>
     <string name="error_formulario">Revise los campos marcados en rojo</string>
 
+    <string name="error_nombre_largo">Máximo 60 caracteres</string>
+
+    <!-- Autenticación (Tarea 3.2) -->
+    <string name="auth_correo">Correo</string>
+    <string name="auth_clave">Contraseña</string>
+    <string name="login_titulo">Inicie sesión</string>
+    <string name="login_subtitulo">Necesita una cuenta para ver y registrar empleados.</string>
+    <string name="login_boton">Iniciar sesión</string>
+    <string name="login_ir_registro">¿No tiene cuenta? Crear una</string>
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_subtitulo">Los empleados que registre quedarán a su nombre: solo usted podrá modificarlos o eliminarlos.</string>
+    <string name="registro_confirmar">Confirmar contraseña</string>
+    <string name="registro_ayuda_clave">Mínimo 6 caracteres</string>
+    <string name="registro_boton">Crear cuenta</string>
+    <string name="error_clave_corta">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="error_claves_distintas">Las contraseñas no coinciden</string>
+
+    <!-- Menú -->
+    <string name="menu_salir">Cerrar sesión</string>
+    <string name="menu_token">Copiar token FCM</string>
+    <string name="menu_error_no_fatal">Registrar error no fatal (prueba)</string>
+    <string name="menu_fallo">Provocar fallo (prueba)</string>
+    <string name="salir_titulo">Cerrar sesión</string>
+    <string name="salir_mensaje">Tendrá que iniciar sesión de nuevo para ver los empleados.</string>
+    <string name="token_copiado">Token FCM copiado. Péguelo en la consola: Messaging → Enviar mensaje de prueba.</string>
+    <string name="token_error">No se pudo obtener el token FCM</string>
+    <string name="error_no_fatal_ok">Error no fatal registrado. Aparece en Crashlytics en unos minutos.</string>
+    <string name="fallo_titulo">Provocar fallo</string>
+    <string name="fallo_mensaje">La app se cerrará. Ábrala de nuevo para que el reporte se envíe a Crashlytics.</string>
+    <string name="fallo_boton">Cerrar la app</string>
+
+    <!-- Propiedad del registro -->
+    <string name="propio">Creado por usted</string>
+    <string name="ajeno">De otro usuario</string>
+    <string name="aviso_ajeno">Este empleado lo registró otro usuario. Las reglas de seguridad rechazarán cualquier cambio o eliminación.</string>
+
+    <!-- Notificaciones -->
+    <string name="canal_nombre">Avisos de empleados</string>
+    <string name="canal_descripcion">Notificaciones enviadas desde Firebase Cloud Messaging</string>
+    <string name="notif_permiso_negado">Sin permiso de notificaciones: no verá los avisos enviados desde Firebase.</string>
+
     <string-array name="departamentos">
         <item>Administración</item>
         <item>Finanzas</item>

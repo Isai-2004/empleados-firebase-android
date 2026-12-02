@@ -3,6 +3,8 @@ plugins {
     alias(libs.plugins.android.application)
     // Aplica el plugin de Google Services (procesa google-services.json)
     alias(libs.plugins.google.services)
+    // Crashlytics (Tarea 3.2)
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 android {
@@ -43,6 +45,10 @@ dependencies {
     // Firebase con BoM
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.database)
+    implementation(libs.firebase.auth)          // Inicio de sesión con correo y contraseña
+    implementation(libs.firebase.messaging)     // Cloud Messaging (FCM)
+    implementation(libs.firebase.crashlytics)   // Registro de fallos
+    implementation(libs.firebase.analytics)     // Recomendado por Crashlytics (breadcrumbs)
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.activity)
